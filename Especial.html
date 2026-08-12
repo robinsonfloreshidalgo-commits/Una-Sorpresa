@@ -1,17 +1,34 @@
 ```html
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<title>Para una persona especial ✨</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="theme-color"
+        content="#05070d"
+    >
+
+    <meta
+        name="description"
+        content="Una pequeña sorpresa para una persona especial ✨"
+    >
+
+    <title>Para una persona especial ✨</title>
+
 
 <style>
 
-/* =========================
+/* =====================================================
    CONFIGURACIÓN GENERAL
-========================= */
+===================================================== */
 
 * {
     margin: 0;
@@ -21,87 +38,110 @@
 
 html {
     width: 100%;
-    min-height: 100%;
+    height: 100%;
+    background: #03050a;
 }
 
 body {
     width: 100%;
+    min-height: 100%;
     min-height: 100vh;
     min-height: 100dvh;
+
     overflow: hidden;
 
-    font-family: Georgia, "Times New Roman", serif;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    color: #f5f3ed;
 
     background:
         radial-gradient(
-            circle at center,
+            circle at 50% 45%,
             #172033 0%,
             #090d16 45%,
             #03050a 100%
         );
-
-    color: #f5f3ed;
 }
 
 
-/* =========================
-   ESTRELLAS
-========================= */
+/* =====================================================
+   FONDO DE ESTRELLAS
+===================================================== */
 
 #stars {
     position: fixed;
+
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     overflow: hidden;
-    z-index: 0;
+
     pointer-events: none;
+
+    z-index: 0;
 }
 
 .star {
+
     position: absolute;
 
     width: 2px;
     height: 2px;
 
-    background: white;
+    background: #ffffff;
+
     border-radius: 50%;
 
     animation:
         aparecer 3s infinite ease-in-out,
         flotar 8s infinite ease-in-out;
+
 }
 
 @keyframes aparecer {
-    0%,100% {
+
+    0%,
+    100% {
         opacity: .15;
     }
 
     50% {
         opacity: 1;
     }
+
 }
 
 @keyframes flotar {
+
     0% {
-        transform: translateY(0);
+        transform:
+            translateY(0);
     }
 
     50% {
-        transform: translateY(-15px);
+        transform:
+            translateY(-15px);
     }
 
     100% {
-        transform: translateY(0);
+        transform:
+            translateY(0);
     }
+
 }
 
 
-/* =========================
+/* =====================================================
    PARTÍCULAS
-========================= */
+===================================================== */
 
 .particula {
+
     position: fixed;
 
     width: 3px;
@@ -113,18 +153,23 @@ body {
 
     pointer-events: none;
 
-    animation: subir 5s linear forwards;
-
     z-index: 1;
+
+    animation:
+        subir 5s linear forwards;
+
 }
 
 @keyframes subir {
+
     from {
+
         transform:
             translateY(0)
             scale(.5);
 
         opacity: 0;
+
     }
 
     20% {
@@ -132,25 +177,30 @@ body {
     }
 
     to {
+
         transform:
             translateY(-120vh)
             scale(1.4);
 
         opacity: 0;
+
     }
+
 }
 
 
-/* =========================
-   CONTENEDOR
-========================= */
+/* =====================================================
+   PANTALLAS
+===================================================== */
 
 .pantalla {
+
     position: relative;
 
     z-index: 2;
 
     width: 100%;
+
     min-height: 100vh;
     min-height: 100dvh;
 
@@ -160,89 +210,170 @@ body {
     align-items: center;
 
     padding:
-        max(25px, env(safe-area-inset-top))
-        max(20px, env(safe-area-inset-right))
-        max(25px, env(safe-area-inset-bottom))
-        max(20px, env(safe-area-inset-left));
+        70px 20px 45px;
 
     text-align: center;
 
-    overflow-y: auto;
 }
 
 
-/* =========================
+/* =====================================================
    TARJETA
-========================= */
+===================================================== */
 
 .tarjeta {
-    width: min(750px, 94vw);
+
+    position: relative;
+
+    width: min(
+        750px,
+        94vw
+    );
 
     min-height: 470px;
 
-    max-height: calc(100dvh - 40px);
+    max-height:
+        calc(100dvh - 100px);
 
-    padding: 55px 35px;
+    padding:
+        55px 35px;
 
     display: flex;
 
     flex-direction: column;
 
     justify-content: center;
-
     align-items: center;
 
     background:
-        rgba(7, 11, 20, .78);
+        rgba(
+            7,
+            11,
+            20,
+            .78
+        );
 
     border:
         1px solid
-        rgba(211, 185, 105, .35);
+        rgba(
+            211,
+            185,
+            105,
+            .35
+        );
 
     border-radius: 28px;
 
     box-shadow:
+
         0 0 80px
-        rgba(0,0,0,.7),
+        rgba(
+            0,
+            0,
+            0,
+            .7
+        ),
 
         inset 0 0 40px
-        rgba(255,255,255,.02);
+        rgba(
+            255,
+            255,
+            255,
+            .02
+        );
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter:
+        blur(12px);
 
-    animation: entrada 1.2s ease;
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    animation:
+        entrada 1.2s ease;
 
     overflow-y: auto;
+
 }
 
+
+/* =====================================================
+   BRILLO SUPERIOR DE LA TARJETA
+===================================================== */
+
+.tarjeta::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 15%;
+
+    width: 70%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(
+                218,
+                196,
+                119,
+                .65
+            ),
+            transparent
+        );
+
+}
+
+
+/* =====================================================
+   ANIMACIÓN DE ENTRADA
+===================================================== */
+
 @keyframes entrada {
+
     from {
+
         opacity: 0;
 
         transform:
             translateY(35px)
             scale(.96);
+
     }
 
     to {
+
         opacity: 1;
 
         transform:
             translateY(0)
             scale(1);
+
     }
+
 }
 
 
-/* =========================
-   TEXTOS
-========================= */
+/* =====================================================
+   TEXTO PEQUEÑO
+===================================================== */
 
 .pequeno {
+
+    position: relative;
+
+    z-index: 2;
+
     color: #cdbd78;
 
-    font-family: Arial, sans-serif;
+    font-family:
+        Arial,
+        sans-serif;
 
     font-size: 11px;
 
@@ -251,11 +382,26 @@ body {
     text-transform: uppercase;
 
     margin-bottom: 25px;
+
 }
 
+
+/* =====================================================
+   TÍTULOS
+===================================================== */
+
 h1 {
+
+    position: relative;
+
+    z-index: 2;
+
     font-size:
-        clamp(38px, 7vw, 70px);
+        clamp(
+            38px,
+            7vw,
+            70px
+        );
 
     font-weight: 400;
 
@@ -265,43 +411,101 @@ h1 {
 
     text-shadow:
         0 0 30px
-        rgba(255,255,255,.08);
+        rgba(
+            255,
+            255,
+            255,
+            .08
+        );
+
 }
 
+
 h2 {
+
+    position: relative;
+
+    z-index: 2;
+
     font-size:
-        clamp(28px, 5vw, 45px);
+        clamp(
+            28px,
+            5vw,
+            45px
+        );
 
     font-weight: 400;
 
     line-height: 1.15;
 
     margin-bottom: 25px;
+
 }
 
+
+/* =====================================================
+   PÁRRAFOS
+===================================================== */
+
 p {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
     max-width: 620px;
 
     color: #d8d9de;
 
-    font-family: Arial, sans-serif;
+    font-family:
+        Arial,
+        sans-serif;
 
     font-size: 17px;
 
     line-height: 1.9;
+
 }
 
 
-/* =========================
+/* =====================================================
+   NOMBRE
+===================================================== */
+
+.nombre {
+
+    color: #d9c477;
+
+    text-shadow:
+        0 0 25px
+        rgba(
+            217,
+            196,
+            119,
+            .4
+        );
+
+}
+
+
+/* =====================================================
    BOTONES
-========================= */
+===================================================== */
 
 button {
+
+    position: relative;
+
+    z-index: 3;
+
     margin-top: 35px;
 
-    padding: 14px 30px;
-
     min-height: 48px;
+
+    padding:
+        14px 30px;
 
     border-radius: 50px;
 
@@ -309,57 +513,72 @@ button {
         1px solid
         #c6ad60;
 
-    background: transparent;
+    background:
+        rgba(
+            198,
+            173,
+            96,
+            .02
+        );
 
     color: #eee5c7;
+
+    font-family:
+        Arial,
+        sans-serif;
 
     font-size: 15px;
 
     cursor: pointer;
 
-    transition: .4s;
+    transition:
+        .4s;
 
-    font-family: Arial, sans-serif;
+    -webkit-tap-highlight-color:
+        transparent;
 
-    -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-    background: #c6ad60;
 
-    color: #05070d;
+button:hover {
+
+    background:
+        #c6ad60;
+
+    color:
+        #05070d;
 
     box-shadow:
         0 0 30px
-        rgba(198,173,96,.35);
+        rgba(
+            198,
+            173,
+            96,
+            .35
+        );
 
-    transform: translateY(-2px);
+    transform:
+        translateY(-2px);
+
 }
+
 
 button:active {
-    transform: scale(.97);
+
+    transform:
+        scale(.97);
+
 }
 
 
-/* =========================
-   NOMBRE
-========================= */
-
-.nombre {
-    color: #d9c477;
-
-    text-shadow:
-        0 0 25px
-        rgba(217,196,119,.4);
-}
-
-
-/* =========================
+/* =====================================================
    FRASE DESTACADA
-========================= */
+===================================================== */
 
 .destacada {
+
     width: 100%;
+
     max-width: 620px;
 
     margin-top: 25px;
@@ -371,46 +590,27 @@ button:active {
         #c7ae60;
 
     background:
-        rgba(255,255,255,.025);
+        rgba(
+            255,
+            255,
+            255,
+            .025
+        );
 
     border-radius:
         0 15px 15px 0;
 
     text-align: left;
+
 }
 
 
-/* =========================
-   ANIMACIÓN DE TEXTO
-========================= */
-
-.revelar {
-    animation:
-        revelar 1.4s ease forwards;
-}
-
-@keyframes revelar {
-    from {
-        opacity: 0;
-
-        transform:
-            translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-
-        transform:
-            translateY(0);
-    }
-}
-
-
-/* =========================
-   FLOR FINAL
-========================= */
+/* =====================================================
+   FLOR
+===================================================== */
 
 .flor {
+
     position: relative;
 
     width: 130px;
@@ -420,14 +620,21 @@ button:active {
     margin-bottom: 25px;
 
     flex-shrink: 0;
+
 }
 
+
 .petalo {
+
     position: absolute;
 
     width: 48px;
 
     height: 75px;
+
+    left: 41px;
+
+    top: 25px;
 
     background:
         linear-gradient(
@@ -439,60 +646,81 @@ button:active {
     border-radius:
         50% 50% 45% 45%;
 
-    left: 41px;
-
-    top: 25px;
-
     transform-origin:
         50% 75%;
 
     opacity: 0;
 
     animation:
-        abrirFlor 1.5s forwards;
+        abrirFlor
+        1.5s
+        forwards;
+
 }
 
+
 .petalo:nth-child(1) {
+
     transform:
         rotate(0deg)
         translateY(-28px);
 
-    animation-delay: .2s;
+    animation-delay:
+        .2s;
+
 }
 
+
 .petalo:nth-child(2) {
+
     transform:
         rotate(72deg)
         translateY(-28px);
 
-    animation-delay: .4s;
+    animation-delay:
+        .4s;
+
 }
 
+
 .petalo:nth-child(3) {
+
     transform:
         rotate(144deg)
         translateY(-28px);
 
-    animation-delay: .6s;
+    animation-delay:
+        .6s;
+
 }
 
+
 .petalo:nth-child(4) {
+
     transform:
         rotate(216deg)
         translateY(-28px);
 
-    animation-delay: .8s;
+    animation-delay:
+        .8s;
+
 }
 
+
 .petalo:nth-child(5) {
+
     transform:
         rotate(288deg)
         translateY(-28px);
 
-    animation-delay: 1s;
+    animation-delay:
+        1s;
+
 }
 
+
 .centro {
+
     position: absolute;
 
     width: 28px;
@@ -503,80 +731,121 @@ button:active {
 
     border-radius: 50%;
 
-    background: #f2d87c;
+    background:
+        #f2d87c;
 
     box-shadow:
         0 0 25px
-        rgba(242,216,124,.6);
+        rgba(
+            242,
+            216,
+            124,
+            .6
+        );
 
     z-index: 5;
 
     animation:
-        aparecerCentro 2s forwards;
+        aparecerCentro
+        2s
+        forwards;
+
 }
 
+
 .tallo {
+
     position: absolute;
 
     width: 5px;
 
     height: 55px;
 
-    background: #6e8059;
-
     left: 63px;
 
     top: 88px;
 
     border-radius: 5px;
+
+    background:
+        #6e8059;
+
 }
 
+
+/* =====================================================
+   ANIMACIONES DE LA FLOR
+===================================================== */
+
 @keyframes abrirFlor {
+
     from {
+
         opacity: 0;
 
         transform:
             rotate(0deg)
             translateY(0)
             scale(.3);
+
     }
 
     to {
+
         opacity: .9;
+
     }
+
 }
+
 
 @keyframes aparecerCentro {
+
     from {
+
         opacity: 0;
-        transform: scale(.2);
+
+        transform:
+            scale(.2);
+
     }
 
     to {
+
         opacity: 1;
-        transform: scale(1);
+
+        transform:
+            scale(1);
+
     }
+
 }
 
 
-/* =========================
+/* =====================================================
    OCULTAR
-========================= */
+===================================================== */
 
 .oculto {
+
     display: none !important;
+
 }
 
 
-/* =========================
+/* =====================================================
    CONTADOR
-========================= */
+===================================================== */
 
 .contador {
+
     position: fixed;
 
     top:
-        max(18px, env(safe-area-inset-top));
+        max(
+            18px,
+            env(safe-area-inset-top)
+        );
 
     left: 50%;
 
@@ -585,7 +854,9 @@ button:active {
 
     z-index: 10;
 
-    font-family: Arial, sans-serif;
+    font-family:
+        Arial,
+        sans-serif;
 
     font-size: 10px;
 
@@ -594,196 +865,403 @@ button:active {
     color: #737782;
 
     white-space: nowrap;
+
 }
 
 
-/* ==================================================
-   📱 ADAPTACIÓN PARA CELULARES
-================================================== */
+/* =====================================================
+   BARRA DE PROGRESO
+===================================================== */
+
+.progreso {
+
+    position: fixed;
+
+    bottom:
+        max(
+            15px,
+            env(safe-area-inset-bottom)
+        );
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 10;
+
+    display: flex;
+
+    gap: 6px;
+
+}
+
+
+.punto {
+
+    width: 5px;
+
+    height: 5px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .2
+        );
+
+    transition:
+        .4s;
+
+}
+
+
+.punto.activo {
+
+    width: 18px;
+
+    border-radius: 10px;
+
+    background:
+        #c6ad60;
+
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+.tarjeta::-webkit-scrollbar {
+
+    width: 4px;
+
+}
+
+
+.tarjeta::-webkit-scrollbar-track {
+
+    background:
+        transparent;
+
+}
+
+
+.tarjeta::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(
+            198,
+            173,
+            96,
+            .35
+        );
+
+    border-radius: 10px;
+
+}
+
+
+/* =====================================================
+   📱 CELULAR
+===================================================== */
 
 @media (max-width: 600px) {
 
-    body {
-        overflow: hidden;
+    .pantalla {
+
+        padding:
+            65px 12px 45px;
+
     }
 
-    .pantalla {
-        padding:
-            65px 12px 15px;
-    }
 
     .tarjeta {
+
         width: 100%;
+
         min-height: auto;
 
         max-height:
-            calc(100dvh - 80px);
+            calc(100dvh - 90px);
 
         padding:
             35px 20px;
 
-        border-radius: 22px;
+        border-radius:
+            22px;
+
     }
+
 
     .pequeno {
+
         font-size: 9px;
 
-        letter-spacing: 2.5px;
+        letter-spacing:
+            2.5px;
 
-        margin-bottom: 18px;
+        margin-bottom:
+            18px;
+
     }
+
 
     h1 {
+
         font-size:
-            clamp(32px, 10vw, 48px);
+            clamp(
+                31px,
+                10vw,
+                48px
+            );
 
-        line-height: 1.08;
+        line-height:
+            1.08;
 
-        margin-bottom: 18px;
+        margin-bottom:
+            18px;
+
     }
+
 
     h2 {
+
         font-size:
-            clamp(25px, 8vw, 38px);
+            clamp(
+                25px,
+                8vw,
+                38px
+            );
 
-        line-height: 1.15;
+        line-height:
+            1.15;
 
-        margin-bottom: 18px;
+        margin-bottom:
+            18px;
+
     }
+
 
     p {
-        font-size: 15px;
 
-        line-height: 1.65;
+        font-size:
+            15px;
 
-        max-width: 100%;
+        line-height:
+            1.65;
+
     }
 
-    button {
-        width: 100%;
-        max-width: 300px;
 
-        margin-top: 25px;
+    button {
+
+        width: 100%;
+
+        max-width:
+            300px;
+
+        margin-top:
+            25px;
 
         padding:
             13px 20px;
 
-        font-size: 14px;
+        font-size:
+            14px;
+
     }
+
 
     .destacada {
-        margin-top: 15px;
 
-        padding: 18px;
+        margin-top:
+            15px;
 
-        max-height: 42vh;
+        padding:
+            18px;
 
-        overflow-y: auto;
+        max-height:
+            42vh;
+
+        overflow-y:
+            auto;
+
     }
+
 
     .flor {
-        transform: scale(.78);
 
-        transform-origin: center;
+        transform:
+            scale(.78);
 
-        height: 120px;
+        transform-origin:
+            center;
 
-        margin-bottom: 5px;
+        height:
+            120px;
+
+        margin-bottom:
+            5px;
+
     }
+
 
     .contador {
-        top: 20px;
 
-        font-size: 9px;
+        top:
+            20px;
 
-        letter-spacing: 2px;
+        font-size:
+            9px;
+
+        letter-spacing:
+            2px;
+
     }
+
 }
 
 
-/* ==================================================
-   📱 CELULARES MUY PEQUEÑOS
-================================================== */
+/* =====================================================
+   📱 CELULARES PEQUEÑOS
+===================================================== */
 
 @media (max-width: 380px) {
 
     .pantalla {
+
         padding:
-            60px 10px 10px;
+            60px 10px 40px;
+
     }
 
+
     .tarjeta {
+
         padding:
             28px 16px;
 
-        border-radius: 18px;
+        border-radius:
+            18px;
 
         max-height:
-            calc(100dvh - 70px);
+            calc(100dvh - 80px);
+
     }
+
 
     .pequeno {
-        font-size: 8px;
 
-        letter-spacing: 2px;
+        font-size:
+            8px;
 
-        margin-bottom: 14px;
+        letter-spacing:
+            2px;
+
+        margin-bottom:
+            14px;
+
     }
+
 
     h1 {
-        font-size: 30px;
 
-        margin-bottom: 15px;
+        font-size:
+            30px;
+
+        margin-bottom:
+            15px;
+
     }
+
 
     h2 {
-        font-size: 25px;
 
-        margin-bottom: 15px;
+        font-size:
+            25px;
+
+        margin-bottom:
+            15px;
+
     }
+
 
     p {
-        font-size: 14px;
 
-        line-height: 1.55;
+        font-size:
+            14px;
+
+        line-height:
+            1.55;
+
     }
 
+
     button {
-        margin-top: 20px;
+
+        margin-top:
+            20px;
 
         padding:
             12px 16px;
 
-        font-size: 13px;
+        font-size:
+            13px;
+
     }
+
 
     .destacada {
-        padding: 15px;
 
-        max-height: 38vh;
+        padding:
+            15px;
+
+        max-height:
+            38vh;
+
     }
+
 
     .flor {
-        transform: scale(.65);
 
-        height: 100px;
+        transform:
+            scale(.65);
+
+        height:
+            100px;
+
     }
+
 }
 
 
-/* ==================================================
-   📱 CELULAR EN HORIZONTAL
-================================================== */
+/* =====================================================
+   📱 CELULAR HORIZONTAL
+===================================================== */
 
-@media (max-height: 500px) and (orientation: landscape) {
+@media (
+    max-height: 500px
+)
+and (
+    orientation: landscape
+) {
 
     .pantalla {
+
         padding:
-            45px 15px 10px;
+            45px 15px 35px;
+
     }
 
+
     .tarjeta {
-        min-height: auto;
+
+        min-height:
+            auto;
 
         max-height:
             calc(100dvh - 55px);
@@ -791,105 +1269,90 @@ button:active {
         padding:
             20px 25px;
 
-        justify-content: flex-start;
+        justify-content:
+            flex-start;
+
     }
 
+
     .pequeno {
-        margin-bottom: 10px;
+
+        margin-bottom:
+            10px;
+
     }
+
 
     h1,
     h2 {
-        font-size: 27px;
 
-        margin-bottom: 12px;
+        font-size:
+            27px;
+
+        margin-bottom:
+            12px;
+
     }
+
 
     p {
-        font-size: 13px;
 
-        line-height: 1.45;
+        font-size:
+            13px;
+
+        line-height:
+            1.45;
+
     }
+
 
     button {
-        margin-top: 15px;
 
-        padding: 10px 20px;
+        margin-top:
+            15px;
+
+        padding:
+            10px 20px;
+
     }
+
 
     .flor {
-        transform: scale(.5);
 
-        height: 75px;
+        transform:
+            scale(.5);
 
-        margin-bottom: 0;
+        height:
+            75px;
+
     }
 
-    .destacada {
-        margin-top: 10px;
-
-        padding: 12px;
-
-        max-height: 30vh;
-    }
 }
 
 
-/* ==================================================
-   📱 PANTALLAS CON POCA ALTURA
-================================================== */
+/* =====================================================
+   REDUCIR ANIMACIONES SI EL DISPOSITIVO LO PIDE
+===================================================== */
 
-@media (max-height: 700px) and (orientation: portrait) {
+@media (
+    prefers-reduced-motion: reduce
+) {
 
-    .pantalla {
-        padding-top: 55px;
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .01ms !important;
+
     }
 
-    .tarjeta {
-        padding-top: 25px;
-        padding-bottom: 25px;
-
-        max-height:
-            calc(100dvh - 65px);
-    }
-
-    .pequeno {
-        margin-bottom: 12px;
-    }
-
-    h1,
-    h2 {
-        margin-bottom: 12px;
-    }
-
-    p {
-        line-height: 1.5;
-    }
-
-    button {
-        margin-top: 18px;
-    }
-}
-
-
-/* =========================
-   BARRA DE SCROLL DISCRETA
-========================= */
-
-.tarjeta::-webkit-scrollbar,
-.destacada::-webkit-scrollbar {
-    width: 4px;
-}
-
-.tarjeta::-webkit-scrollbar-track,
-.destacada::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.tarjeta::-webkit-scrollbar-thumb,
-.destacada::-webkit-scrollbar-thumb {
-    background: rgba(198,173,96,.35);
-    border-radius: 10px;
 }
 
 </style>
@@ -900,16 +1363,16 @@ button:active {
 <body>
 
 
-<!-- =========================
+<!-- =====================================================
      ESTRELLAS
-========================= -->
+===================================================== -->
 
 <div id="stars"></div>
 
 
-<!-- =========================
+<!-- =====================================================
      CONTADOR
-========================= -->
+===================================================== -->
 
 <div
     class="contador"
@@ -919,279 +1382,329 @@ button:active {
 </div>
 
 
-<!-- =========================
+<!-- =====================================================
+     PROGRESO
+===================================================== -->
+
+<div class="progreso">
+
+    <span class="punto activo"></span>
+
+    <span class="punto"></span>
+
+    <span class="punto"></span>
+
+    <span class="punto"></span>
+
+    <span class="punto"></span>
+
+    <span class="punto"></span>
+
+</div>
+
+
+<!-- =====================================================
      PANTALLA 1
-========================= -->
+===================================================== -->
 
 <section
     class="pantalla"
     id="pantalla1"
 >
 
-<div class="tarjeta">
+    <div class="tarjeta">
 
-    <div class="pequeno">
-        Una pequeña sorpresa
+        <div class="pequeno">
+            Una pequeña sorpresa
+        </div>
+
+        <h1>
+            Esto no es una página cualquiera…
+        </h1>
+
+        <p>
+            A veces hay cosas que uno piensa,
+            pero simplemente nunca encuentra
+            el momento adecuado para decirlas.
+        </p>
+
+        <button
+            type="button"
+            onclick="siguiente(1)"
+        >
+            Descubrir ✨
+        </button>
+
     </div>
-
-    <h1>
-        Esto no es una página cualquiera…
-    </h1>
-
-    <p>
-        A veces hay cosas que uno piensa,
-        pero simplemente nunca encuentra
-        el momento adecuado para decirlas.
-    </p>
-
-    <button onclick="siguiente(1)">
-        Descubrir ✨
-    </button>
-
-</div>
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      PANTALLA 2
-========================= -->
+===================================================== -->
 
 <section
     class="pantalla oculto"
     id="pantalla2"
 >
 
-<div class="tarjeta">
+    <div class="tarjeta">
 
-    <div class="pequeno">
-        Una observación
+        <div class="pequeno">
+            Una observación
+        </div>
+
+        <h2>
+            Hay personas que hacen la diferencia.
+        </h2>
+
+        <p>
+            No porque intenten llamar la atención,
+            sino simplemente por la manera en que son.
+        </p>
+
+        <button
+            type="button"
+            onclick="siguiente(2)"
+        >
+            Continuar
+        </button>
+
     </div>
-
-    <h2>
-        Hay personas que hacen la diferencia.
-    </h2>
-
-    <p>
-        No porque intenten llamar la atención,
-        sino simplemente por la manera en que son.
-    </p>
-
-    <button onclick="siguiente(2)">
-        Continuar
-    </button>
-
-</div>
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      PANTALLA 3
-========================= -->
+===================================================== -->
 
 <section
     class="pantalla oculto"
     id="pantalla3"
 >
 
-<div class="tarjeta">
+    <div class="tarjeta">
 
-    <div class="pequeno">
-        Probablemente no lo notes
+        <div class="pequeno">
+            Probablemente no lo notes
+        </div>
+
+        <h2>
+            Pero tu forma de ser dice mucho de ti.
+        </h2>
+
+        <p>
+            La manera en que tratas a las personas,
+            tu forma de hablar, de ayudar,
+            de afrontar los días difíciles
+            y esos pequeños detalles que haces
+            sin darle importancia.
+        </p>
+
+        <button
+            type="button"
+            onclick="siguiente(3)"
+        >
+            ¿Y esto qué tiene que ver conmigo? 👀
+        </button>
+
     </div>
-
-    <h2>
-        Pero tu forma de ser dice mucho de ti.
-    </h2>
-
-    <p>
-        La manera en que tratas a las personas,
-        tu forma de hablar, de ayudar,
-        de afrontar los días difíciles
-        y esos pequeños detalles que haces
-        sin darle importancia.
-    </p>
-
-    <button onclick="siguiente(3)">
-        ¿Y esto qué tiene que ver conmigo? 👀
-    </button>
-
-</div>
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      PANTALLA 4
-========================= -->
+===================================================== -->
 
 <section
     class="pantalla oculto"
     id="pantalla4"
 >
 
-<div class="tarjeta">
+    <div class="tarjeta">
 
-    <div class="pequeno">
-        Exactamente esto
+        <div class="pequeno">
+            Exactamente esto
+        </div>
+
+        <h2>
+
+            Para
+
+            <span class="nombre">
+                Elena
+            </span>
+
+            ✨
+
+        </h2>
+
+        <div class="destacada">
+
+            <p>
+
+                Quería recordarte algo que quizá
+                no escuchas lo suficiente:
+
+                <br><br>
+
+                <strong>
+                    Eres una persona increíble.
+                </strong>
+
+                <br><br>
+
+                No solamente por lo que haces,
+                sino por la persona que eres.
+
+                Tu forma de tratar a los demás,
+                tu manera de ser y esos pequeños
+                detalles que probablemente tú
+                ni siquiera notas son parte de
+                lo que te hace especial.
+
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            onclick="siguiente(4)"
+        >
+            Hay algo más…
+        </button>
+
     </div>
-
-    <h2>
-        Para
-        <span class="nombre">
-            [Elena]
-        </span>
-        ✨
-    </h2>
-
-    <div class="destacada">
-
-        <p>
-
-            Quería recordarte algo que quizá
-            no escuchas lo suficiente:
-
-            <br><br>
-
-            <strong>
-                Eres una persona increíble.
-            </strong>
-
-            <br><br>
-
-            No solamente por lo que haces,
-            sino por la persona que eres.
-
-            Tu forma de tratar a los demás,
-            tu manera de ser y esos pequeños
-            detalles que probablemente tú
-            ni siquiera notas son parte de
-            lo que te hace especial.
-
-        </p>
-
-    </div>
-
-    <button onclick="siguiente(4)">
-        Hay algo más…
-    </button>
-
-</div>
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      PANTALLA 5
-========================= -->
+===================================================== -->
 
 <section
     class="pantalla oculto"
     id="pantalla5"
 >
 
-<div class="tarjeta">
+    <div class="tarjeta">
 
-    <div class="pequeno">
-        Nunca lo olvides
+        <div class="pequeno">
+            Nunca lo olvides
+        </div>
+
+        <h2>
+            No necesitas cambiar para ser especial.
+        </h2>
+
+        <p>
+
+            Sigue siendo tú.
+
+            <br><br>
+
+            Sigue teniendo esa forma de ser,
+            esa manera de tratar a las personas
+            y esos pequeños detalles que hacen
+            que quienes te rodean te valoren.
+
+            <br><br>
+
+            A veces uno no se da cuenta
+            de lo bonito que transmite.
+
+        </p>
+
+        <button
+            type="button"
+            onclick="siguiente(5)"
+        >
+            Una última cosa ✨
+        </button>
+
     </div>
-
-    <h2>
-        No necesitas cambiar para ser especial.
-    </h2>
-
-    <p>
-
-        Sigue siendo tú.
-
-        <br><br>
-
-        Sigue teniendo esa forma de ser,
-        esa manera de tratar a las personas
-        y esos pequeños detalles que hacen
-        que quienes te rodean te valoren.
-
-        <br><br>
-
-        A veces uno no se da cuenta
-        de lo bonito que transmite.
-
-    </p>
-
-    <button onclick="siguiente(5)">
-        Una última cosa ✨
-    </button>
-
-</div>
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      PANTALLA 6
-========================= -->
+===================================================== -->
 
 <section
     class="pantalla oculto"
     id="pantalla6"
 >
 
-<div class="tarjeta">
+    <div class="tarjeta">
 
-    <div class="flor">
+        <div class="flor">
 
-        <div class="petalo"></div>
-        <div class="petalo"></div>
-        <div class="petalo"></div>
-        <div class="petalo"></div>
-        <div class="petalo"></div>
+            <div class="petalo"></div>
+            <div class="petalo"></div>
+            <div class="petalo"></div>
+            <div class="petalo"></div>
+            <div class="petalo"></div>
 
-        <div class="centro"></div>
+            <div class="centro"></div>
 
-        <div class="tallo"></div>
+            <div class="tallo"></div>
+
+        </div>
+
+
+        <div class="pequeno">
+            Solo quería recordártelo
+        </div>
+
+
+        <h2>
+            Sigue siendo tú. 🌿
+        </h2>
+
+
+        <p>
+
+            Porque justamente eso es lo bonito.
+
+            <br><br>
+
+            Espero que cuando tengas un día difícil,
+            recuerdes que eres una persona valiosa,
+            linda por dentro y digna de ser apreciada.
+
+            <br><br>
+
+            <strong
+                style="color:#d9c477;"
+            >
+                Nunca subestimes la bonita persona
+                que eres.
+            </strong>
+
+        </p>
 
     </div>
-
-
-    <div class="pequeno">
-        Solo quería recordártelo
-    </div>
-
-
-    <h2>
-        Sigue siendo tú. 🌿
-    </h2>
-
-
-    <p>
-
-        Porque justamente eso es lo bonito.
-
-        <br><br>
-
-        Espero que cuando tengas un día difícil,
-        recuerdes que eres una persona valiosa,
-        linda por dentro y digna de ser apreciada.
-
-        <br><br>
-
-        <strong style="color:#d9c477;">
-            Nunca subestimes la bonita persona que eres.
-        </strong>
-
-    </p>
-
-</div>
 
 </section>
 
 
 <script>
 
-/* =========================
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let pantallaActual = 1;
+
+
+/* =====================================================
    CAMBIAR DE PANTALLA
-========================= */
+===================================================== */
 
 function siguiente(numero) {
 
@@ -1208,34 +1721,88 @@ function siguiente(numero) {
             "pantalla" + siguienteNumero
         );
 
-    if (!siguientePantalla) {
+    if (!actual || !siguientePantalla) {
         return;
     }
 
-    actual.classList.add("oculto");
 
-    siguientePantalla.classList.remove("oculto");
+    actual.classList.add(
+        "oculto"
+    );
 
-
-    /* CONTADOR */
-
-    document.getElementById(
-        "contador"
-    ).textContent =
-        String(siguienteNumero)
-        .padStart(2, "0")
-        + " / 06";
+    siguientePantalla.classList.remove(
+        "oculto"
+    );
 
 
-    /* CREAR PARTÍCULAS */
+    pantallaActual =
+        siguienteNumero;
+
+
+    actualizarContador();
+
+    actualizarProgreso();
 
     crearParticulas();
+
 }
 
 
-/* =========================
-   ESTRELLAS
-========================= */
+/* =====================================================
+   CONTADOR
+===================================================== */
+
+function actualizarContador() {
+
+    const contador =
+        document.getElementById(
+            "contador"
+        );
+
+    contador.textContent =
+        String(pantallaActual)
+        .padStart(2, "0")
+        +
+        " / 06";
+
+}
+
+
+/* =====================================================
+   PROGRESO
+===================================================== */
+
+function actualizarProgreso() {
+
+    const puntos =
+        document.querySelectorAll(
+            ".punto"
+        );
+
+    puntos.forEach(
+        (punto, indice) => {
+
+            punto.classList.toggle(
+                "activo",
+                indice ===
+                pantallaActual - 1
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CREAR ESTRELLAS
+===================================================== */
+
+const estrellas =
+    document.getElementById(
+        "stars"
+    );
+
 
 for (
     let i = 0;
@@ -1244,80 +1811,105 @@ for (
 ) {
 
     const estrella =
-        document.createElement("span");
+        document.createElement(
+            "span"
+        );
 
     estrella.className =
         "star";
 
     estrella.style.left =
-        Math.random() * 100 + "%";
+        Math.random() * 100
+        + "%";
 
     estrella.style.top =
-        Math.random() * 100 + "%";
+        Math.random() * 100
+        + "%";
 
     estrella.style.animationDelay =
-        Math.random() * 4 + "s";
+        Math.random() * 4
+        + "s";
 
     estrella.style.opacity =
-        .2 + Math.random() * .8;
+        .2 +
+        Math.random() * .8;
 
-    document
-        .getElementById("stars")
-        .appendChild(estrella);
+    estrellas.appendChild(
+        estrella
+    );
+
 }
 
 
-/* =========================
+/* =====================================================
    PARTÍCULAS DORADAS
-========================= */
+===================================================== */
 
 function crearParticulas() {
 
     for (
         let i = 0;
-        i < 18;
+        i < 15;
         i++
     ) {
 
         const particula =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
 
         particula.className =
             "particula";
 
         particula.style.left =
-            Math.random() * 100 + "vw";
+            Math.random() * 100
+            + "vw";
 
         particula.style.top =
-            (80 + Math.random() * 20)
+            (
+                80 +
+                Math.random() * 20
+            )
             + "vh";
 
         particula.style.animationDuration =
-            (4 + Math.random() * 4)
+            (
+                4 +
+                Math.random() * 4
+            )
             + "s";
 
-        document.body
-            .appendChild(particula);
+        document.body.appendChild(
+            particula
+        );
 
-        setTimeout(() => {
+        setTimeout(
+            () => {
 
-            particula.remove();
+                particula.remove();
 
-        }, 8000);
+            },
+            8000
+        );
+
     }
+
 }
 
 
-/* =========================
+/* =====================================================
    PARTÍCULAS AUTOMÁTICAS
-========================= */
+===================================================== */
 
 setInterval(
     crearParticulas,
-    7000
+    8000
 );
 
 </script>
 
+
 </body>
+
 </html>
+```
