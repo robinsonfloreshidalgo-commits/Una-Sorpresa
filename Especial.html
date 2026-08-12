@@ -1,0 +1,1323 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Para una persona especial ✨</title>
+
+<style>
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #172033 0%,
+            #090d16 45%,
+            #03050a 100%
+        );
+
+    color: #f5f3ed;
+}
+
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+    border-radius: 50%;
+
+    animation:
+        aparecer 3s infinite ease-in-out,
+        flotar 8s infinite ease-in-out;
+}
+
+@keyframes aparecer {
+    0%,100% {
+        opacity: .15;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   PARTÍCULAS
+========================= */
+
+.particula {
+    position: fixed;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #d9c47a;
+
+    pointer-events: none;
+
+    animation: subir 5s linear forwards;
+
+    z-index: 1;
+}
+
+@keyframes subir {
+    from {
+        transform:
+            translateY(0)
+            scale(.5);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-120vh)
+            scale(1.4);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.pantalla {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding:
+        max(25px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(25px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+
+    text-align: center;
+
+    overflow-y: auto;
+}
+
+
+/* =========================
+   TARJETA
+========================= */
+
+.tarjeta {
+    width: min(750px, 94vw);
+
+    min-height: 470px;
+
+    max-height: calc(100dvh - 40px);
+
+    padding: 55px 35px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(7, 11, 20, .78);
+
+    border:
+        1px solid
+        rgba(211, 185, 105, .35);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 0 80px
+        rgba(0,0,0,.7),
+
+        inset 0 0 40px
+        rgba(255,255,255,.02);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    animation: entrada 1.2s ease;
+
+    overflow-y: auto;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================
+   TEXTOS
+========================= */
+
+.pequeno {
+    color: #cdbd78;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size:
+        clamp(38px, 7vw, 70px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 30px
+        rgba(255,255,255,.08);
+}
+
+h2 {
+    font-size:
+        clamp(28px, 5vw, 45px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin-bottom: 25px;
+}
+
+p {
+    max-width: 620px;
+
+    color: #d8d9de;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+    margin-top: 35px;
+
+    padding: 14px 30px;
+
+    min-height: 48px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        #c6ad60;
+
+    background: transparent;
+
+    color: #eee5c7;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+    font-family: Arial, sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    background: #c6ad60;
+
+    color: #05070d;
+
+    box-shadow:
+        0 0 30px
+        rgba(198,173,96,.35);
+
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+
+/* =========================
+   NOMBRE
+========================= */
+
+.nombre {
+    color: #d9c477;
+
+    text-shadow:
+        0 0 25px
+        rgba(217,196,119,.4);
+}
+
+
+/* =========================
+   FRASE DESTACADA
+========================= */
+
+.destacada {
+    width: 100%;
+    max-width: 620px;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-left:
+        2px solid
+        #c7ae60;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border-radius:
+        0 15px 15px 0;
+
+    text-align: left;
+}
+
+
+/* =========================
+   ANIMACIÓN DE TEXTO
+========================= */
+
+.revelar {
+    animation:
+        revelar 1.4s ease forwards;
+}
+
+@keyframes revelar {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================
+   FLOR FINAL
+========================= */
+
+.flor {
+    position: relative;
+
+    width: 130px;
+
+    height: 150px;
+
+    margin-bottom: 25px;
+
+    flex-shrink: 0;
+}
+
+.petalo {
+    position: absolute;
+
+    width: 48px;
+
+    height: 75px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eee0a9,
+            #a99453
+        );
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    left: 41px;
+
+    top: 25px;
+
+    transform-origin:
+        50% 75%;
+
+    opacity: 0;
+
+    animation:
+        abrirFlor 1.5s forwards;
+}
+
+.petalo:nth-child(1) {
+    transform:
+        rotate(0deg)
+        translateY(-28px);
+
+    animation-delay: .2s;
+}
+
+.petalo:nth-child(2) {
+    transform:
+        rotate(72deg)
+        translateY(-28px);
+
+    animation-delay: .4s;
+}
+
+.petalo:nth-child(3) {
+    transform:
+        rotate(144deg)
+        translateY(-28px);
+
+    animation-delay: .6s;
+}
+
+.petalo:nth-child(4) {
+    transform:
+        rotate(216deg)
+        translateY(-28px);
+
+    animation-delay: .8s;
+}
+
+.petalo:nth-child(5) {
+    transform:
+        rotate(288deg)
+        translateY(-28px);
+
+    animation-delay: 1s;
+}
+
+.centro {
+    position: absolute;
+
+    width: 28px;
+    height: 28px;
+
+    left: 51px;
+    top: 61px;
+
+    border-radius: 50%;
+
+    background: #f2d87c;
+
+    box-shadow:
+        0 0 25px
+        rgba(242,216,124,.6);
+
+    z-index: 5;
+
+    animation:
+        aparecerCentro 2s forwards;
+}
+
+.tallo {
+    position: absolute;
+
+    width: 5px;
+
+    height: 55px;
+
+    background: #6e8059;
+
+    left: 63px;
+
+    top: 88px;
+
+    border-radius: 5px;
+}
+
+@keyframes abrirFlor {
+    from {
+        opacity: 0;
+
+        transform:
+            rotate(0deg)
+            translateY(0)
+            scale(.3);
+    }
+
+    to {
+        opacity: .9;
+    }
+}
+
+@keyframes aparecerCentro {
+    from {
+        opacity: 0;
+        transform: scale(.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   OCULTAR
+========================= */
+
+.oculto {
+    display: none !important;
+}
+
+
+/* =========================
+   CONTADOR
+========================= */
+
+.contador {
+    position: fixed;
+
+    top:
+        max(18px, env(safe-area-inset-top));
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 10;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #737782;
+
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   📱 ADAPTACIÓN PARA CELULARES
+================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        overflow: hidden;
+    }
+
+    .pantalla {
+        padding:
+            65px 12px 15px;
+    }
+
+    .tarjeta {
+        width: 100%;
+        min-height: auto;
+
+        max-height:
+            calc(100dvh - 80px);
+
+        padding:
+            35px 20px;
+
+        border-radius: 22px;
+    }
+
+    .pequeno {
+        font-size: 9px;
+
+        letter-spacing: 2.5px;
+
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-size:
+            clamp(32px, 10vw, 48px);
+
+        line-height: 1.08;
+
+        margin-bottom: 18px;
+    }
+
+    h2 {
+        font-size:
+            clamp(25px, 8vw, 38px);
+
+        line-height: 1.15;
+
+        margin-bottom: 18px;
+    }
+
+    p {
+        font-size: 15px;
+
+        line-height: 1.65;
+
+        max-width: 100%;
+    }
+
+    button {
+        width: 100%;
+        max-width: 300px;
+
+        margin-top: 25px;
+
+        padding:
+            13px 20px;
+
+        font-size: 14px;
+    }
+
+    .destacada {
+        margin-top: 15px;
+
+        padding: 18px;
+
+        max-height: 42vh;
+
+        overflow-y: auto;
+    }
+
+    .flor {
+        transform: scale(.78);
+
+        transform-origin: center;
+
+        height: 120px;
+
+        margin-bottom: 5px;
+    }
+
+    .contador {
+        top: 20px;
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+}
+
+
+/* ==================================================
+   📱 CELULARES MUY PEQUEÑOS
+================================================== */
+
+@media (max-width: 380px) {
+
+    .pantalla {
+        padding:
+            60px 10px 10px;
+    }
+
+    .tarjeta {
+        padding:
+            28px 16px;
+
+        border-radius: 18px;
+
+        max-height:
+            calc(100dvh - 70px);
+    }
+
+    .pequeno {
+        font-size: 8px;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 14px;
+    }
+
+    h1 {
+        font-size: 30px;
+
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        font-size: 25px;
+
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 14px;
+
+        line-height: 1.55;
+    }
+
+    button {
+        margin-top: 20px;
+
+        padding:
+            12px 16px;
+
+        font-size: 13px;
+    }
+
+    .destacada {
+        padding: 15px;
+
+        max-height: 38vh;
+    }
+
+    .flor {
+        transform: scale(.65);
+
+        height: 100px;
+    }
+}
+
+
+/* ==================================================
+   📱 CELULAR EN HORIZONTAL
+================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .pantalla {
+        padding:
+            45px 15px 10px;
+    }
+
+    .tarjeta {
+        min-height: auto;
+
+        max-height:
+            calc(100dvh - 55px);
+
+        padding:
+            20px 25px;
+
+        justify-content: flex-start;
+    }
+
+    .pequeno {
+        margin-bottom: 10px;
+    }
+
+    h1,
+    h2 {
+        font-size: 27px;
+
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 13px;
+
+        line-height: 1.45;
+    }
+
+    button {
+        margin-top: 15px;
+
+        padding: 10px 20px;
+    }
+
+    .flor {
+        transform: scale(.5);
+
+        height: 75px;
+
+        margin-bottom: 0;
+    }
+
+    .destacada {
+        margin-top: 10px;
+
+        padding: 12px;
+
+        max-height: 30vh;
+    }
+}
+
+
+/* ==================================================
+   📱 PANTALLAS CON POCA ALTURA
+================================================== */
+
+@media (max-height: 700px) and (orientation: portrait) {
+
+    .pantalla {
+        padding-top: 55px;
+    }
+
+    .tarjeta {
+        padding-top: 25px;
+        padding-bottom: 25px;
+
+        max-height:
+            calc(100dvh - 65px);
+    }
+
+    .pequeno {
+        margin-bottom: 12px;
+    }
+
+    h1,
+    h2 {
+        margin-bottom: 12px;
+    }
+
+    p {
+        line-height: 1.5;
+    }
+
+    button {
+        margin-top: 18px;
+    }
+}
+
+
+/* =========================
+   BARRA DE SCROLL DISCRETA
+========================= */
+
+.tarjeta::-webkit-scrollbar,
+.destacada::-webkit-scrollbar {
+    width: 4px;
+}
+
+.tarjeta::-webkit-scrollbar-track,
+.destacada::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tarjeta::-webkit-scrollbar-thumb,
+.destacada::-webkit-scrollbar-thumb {
+    background: rgba(198,173,96,.35);
+    border-radius: 10px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     ESTRELLAS
+========================= -->
+
+<div id="stars"></div>
+
+
+<!-- =========================
+     CONTADOR
+========================= -->
+
+<div
+    class="contador"
+    id="contador"
+>
+    01 / 06
+</div>
+
+
+<!-- =========================
+     PANTALLA 1
+========================= -->
+
+<section
+    class="pantalla"
+    id="pantalla1"
+>
+
+<div class="tarjeta">
+
+    <div class="pequeno">
+        Una pequeña sorpresa
+    </div>
+
+    <h1>
+        Esto no es una página cualquiera…
+    </h1>
+
+    <p>
+        A veces hay cosas que uno piensa,
+        pero simplemente nunca encuentra
+        el momento adecuado para decirlas.
+    </p>
+
+    <button onclick="siguiente(1)">
+        Descubrir ✨
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PANTALLA 2
+========================= -->
+
+<section
+    class="pantalla oculto"
+    id="pantalla2"
+>
+
+<div class="tarjeta">
+
+    <div class="pequeno">
+        Una observación
+    </div>
+
+    <h2>
+        Hay personas que hacen la diferencia.
+    </h2>
+
+    <p>
+        No porque intenten llamar la atención,
+        sino simplemente por la manera en que son.
+    </p>
+
+    <button onclick="siguiente(2)">
+        Continuar
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PANTALLA 3
+========================= -->
+
+<section
+    class="pantalla oculto"
+    id="pantalla3"
+>
+
+<div class="tarjeta">
+
+    <div class="pequeno">
+        Probablemente no lo notes
+    </div>
+
+    <h2>
+        Pero tu forma de ser dice mucho de ti.
+    </h2>
+
+    <p>
+        La manera en que tratas a las personas,
+        tu forma de hablar, de ayudar,
+        de afrontar los días difíciles
+        y esos pequeños detalles que haces
+        sin darle importancia.
+    </p>
+
+    <button onclick="siguiente(3)">
+        ¿Y esto qué tiene que ver conmigo? 👀
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PANTALLA 4
+========================= -->
+
+<section
+    class="pantalla oculto"
+    id="pantalla4"
+>
+
+<div class="tarjeta">
+
+    <div class="pequeno">
+        Exactamente esto
+    </div>
+
+    <h2>
+        Para
+        <span class="nombre">
+            [Elena]
+        </span>
+        ✨
+    </h2>
+
+    <div class="destacada">
+
+        <p>
+
+            Quería recordarte algo que quizá
+            no escuchas lo suficiente:
+
+            <br><br>
+
+            <strong>
+                Eres una persona increíble.
+            </strong>
+
+            <br><br>
+
+            No solamente por lo que haces,
+            sino por la persona que eres.
+
+            Tu forma de tratar a los demás,
+            tu manera de ser y esos pequeños
+            detalles que probablemente tú
+            ni siquiera notas son parte de
+            lo que te hace especial.
+
+        </p>
+
+    </div>
+
+    <button onclick="siguiente(4)">
+        Hay algo más…
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PANTALLA 5
+========================= -->
+
+<section
+    class="pantalla oculto"
+    id="pantalla5"
+>
+
+<div class="tarjeta">
+
+    <div class="pequeno">
+        Nunca lo olvides
+    </div>
+
+    <h2>
+        No necesitas cambiar para ser especial.
+    </h2>
+
+    <p>
+
+        Sigue siendo tú.
+
+        <br><br>
+
+        Sigue teniendo esa forma de ser,
+        esa manera de tratar a las personas
+        y esos pequeños detalles que hacen
+        que quienes te rodean te valoren.
+
+        <br><br>
+
+        A veces uno no se da cuenta
+        de lo bonito que transmite.
+
+    </p>
+
+    <button onclick="siguiente(5)">
+        Una última cosa ✨
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PANTALLA 6
+========================= -->
+
+<section
+    class="pantalla oculto"
+    id="pantalla6"
+>
+
+<div class="tarjeta">
+
+    <div class="flor">
+
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+
+        <div class="centro"></div>
+
+        <div class="tallo"></div>
+
+    </div>
+
+
+    <div class="pequeno">
+        Solo quería recordártelo
+    </div>
+
+
+    <h2>
+        Sigue siendo tú. 🌿
+    </h2>
+
+
+    <p>
+
+        Porque justamente eso es lo bonito.
+
+        <br><br>
+
+        Espero que cuando tengas un día difícil,
+        recuerdes que eres una persona valiosa,
+        linda por dentro y digna de ser apreciada.
+
+        <br><br>
+
+        <strong style="color:#d9c477;">
+            Nunca subestimes la bonita persona que eres.
+        </strong>
+
+    </p>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   CAMBIAR DE PANTALLA
+========================= */
+
+function siguiente(numero) {
+
+    const actual =
+        document.getElementById(
+            "pantalla" + numero
+        );
+
+    const siguienteNumero =
+        numero + 1;
+
+    const siguientePantalla =
+        document.getElementById(
+            "pantalla" + siguienteNumero
+        );
+
+    if (!siguientePantalla) {
+        return;
+    }
+
+    actual.classList.add("oculto");
+
+    siguientePantalla.classList.remove("oculto");
+
+
+    /* CONTADOR */
+
+    document.getElementById(
+        "contador"
+    ).textContent =
+        String(siguienteNumero)
+        .padStart(2, "0")
+        + " / 06";
+
+
+    /* CREAR PARTÍCULAS */
+
+    crearParticulas();
+}
+
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+for (
+    let i = 0;
+    i < 110;
+    i++
+) {
+
+    const estrella =
+        document.createElement("span");
+
+    estrella.className =
+        "star";
+
+    estrella.style.left =
+        Math.random() * 100 + "%";
+
+    estrella.style.top =
+        Math.random() * 100 + "%";
+
+    estrella.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    estrella.style.opacity =
+        .2 + Math.random() * .8;
+
+    document
+        .getElementById("stars")
+        .appendChild(estrella);
+}
+
+
+/* =========================
+   PARTÍCULAS DORADAS
+========================= */
+
+function crearParticulas() {
+
+    for (
+        let i = 0;
+        i < 18;
+        i++
+    ) {
+
+        const particula =
+            document.createElement("div");
+
+        particula.className =
+            "particula";
+
+        particula.style.left =
+            Math.random() * 100 + "vw";
+
+        particula.style.top =
+            (80 + Math.random() * 20)
+            + "vh";
+
+        particula.style.animationDuration =
+            (4 + Math.random() * 4)
+            + "s";
+
+        document.body
+            .appendChild(particula);
+
+        setTimeout(() => {
+
+            particula.remove();
+
+        }, 8000);
+    }
+}
+
+
+/* =========================
+   PARTÍCULAS AUTOMÁTICAS
+========================= */
+
+setInterval(
+    crearParticulas,
+    7000
+);
+
+</script>
+
+</body>
+</html>
